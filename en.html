@@ -442,8 +442,13 @@ div class="wrap">
 .kakao-chat-btn{position:fixed;right:20px;bottom:20px;z-index:9999;display:inline-flex;align-items:center;gap:8px;background:#FEE500;color:#191919;font-weight:700;font-size:15px;line-height:1;padding:14px 18px;border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.25);text-decoration:none}
 .kakao-chat-btn:hover{background:#f5dc00}
 .kakao-chat-btn svg{width:22px;height:22px;flex:none}
+.call-btn{position:fixed;right:20px;bottom:84px;z-index:9999;display:inline-flex;align-items:center;gap:8px;background:#1f3a5f;color:#fff;font-weight:700;font-size:15px;line-height:1;padding:14px 18px;border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.25);text-decoration:none}
+.call-btn:hover{background:#2a4d7a}
+.call-btn svg{width:20px;height:20px;flex:none}
+@media(max-width:600px){.call-btn{right:14px;bottom:76px;padding:13px 16px;font-size:14px}}
 @media(max-width:600px){.kakao-chat-btn{right:14px;bottom:14px;padding:13px 16px;font-size:14px}}
 </style>
+<a class="call-btn" href="tel:010-3735-1829" aria-label="Call Us"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.4 21 3 13.6 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg><span>Call Us</span></a>
 <a class="kakao-chat-btn" href="https://pf.kakao.com/_DpTkX" target="_blank" rel="noopener" aria-label="KakaoTalk Chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.86 5.32 4.66 6.72-.2.74-.74 2.7-.85 3.12-.13.5.18.49.39.36.17-.11 2.72-1.86 3.85-2.64.63.09 1.28.14 1.95.14 5.52 0 10-3.58 10-8S17.52 3 12 3z"/></svg><span>KakaoTalk Chat</span></a>
 <script>
 fetch('gallery.json').then(function(r){return r.json()}).then(function(items){

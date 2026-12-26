@@ -166,7 +166,8 @@ footer .copy{margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,255,
       <a href="#heat">열처리란</a>
       <a href="#process">공정·설비</a>
       <a href="#certs">인증현황</a>
-      <a href="#archive">자료실</a>
+      <a href="#gallery">갤러리</a>
+    <a href="#archive">자료실</a>
       <a href="#news">공지·소식</a>
       <a href="#contact">오시는 길</a>
       <a href="en.html">ENG</a>
@@ -361,6 +362,7 @@ footer .copy{margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,255,
       </div>
       <a class="btn navy" href="mailto:LST5@DAUM.NET?subject=%5B%ED%83%9C%EA%B2%BD%EC%97%B4%EC%B2%98%EB%A6%AC%5D%20%EC%9E%90%EB%A3%8C%20%EC%9A%94%EC%B2%AD">이메일로 자료 요청</a>
     </div>
+    <ul id="archive-list" style="list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px"></ul>
   </div>
 </section>
 
@@ -442,5 +444,19 @@ footer .copy{margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,255,
 @media(max-width:600px){.kakao-chat-btn{right:14px;bottom:14px;padding:13px 16px;font-size:14px}}
 </style>
 <a class="kakao-chat-btn" href="https://pf.kakao.com/_DpTkX" target="_blank" rel="noopener" aria-label="카카오톡 상담"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.86 5.32 4.66 6.72-.2.74-.74 2.7-.85 3.12-.13.5.18.49.39.36.17-.11 2.72-1.86 3.85-2.64.63.09 1.28.14 1.95.14 5.52 0 10-3.58 10-8S17.52 3 12 3z"/></svg><span>카카오톡 상담</span></a>
+<script>
+fetch('gallery.json').then(function(r){return r.json()}).then(function(items){
+  var g=document.getElementById('gallery-grid');if(!g)return;
+  g.innerHTML=items.map(function(it){
+    return '<figure class="cert"><img src="'+it.src+'" alt="'+it.caption+'" loading="lazy" style="cursor:pointer" onclick="window.open(this.src)"><figcaption>'+it.caption+'</figcaption></figure>';
+  }).join('')||'<p>사진을 준비 중입니다.</p>';
+}).catch(function(){});
+fetch('archive.json').then(function(r){return r.json()}).then(function(items){
+  var g=document.getElementById('archive-list');if(!g)return;
+  g.innerHTML=items.map(function(it){
+    return '<li style="display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:1px solid #e3e8ef;border-radius:12px;padding:14px 18px"><span><b>'+it.title+'</b>'+(it.date?' <span style="color:#7a8794;font-size:13px">'+it.date+'</span>':'')+'</span><a class="btn navy" href="'+it.file+'" download>다운로드</a></li>';
+  }).join('');
+}).catch(function(){});
+</script>
 </body>
 </html>

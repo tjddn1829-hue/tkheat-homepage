@@ -170,7 +170,8 @@ footer .copy{margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,255,
       <a href="#heat">Heat Treatment</a>
       <a href="#process">Process &amp; Equipment</a>
       <a href="#certs">Certifications</a>
-      <a href="#archive">Archive</a>
+      <a href="#gallery">Gallery</a>
+    <a href="#archive">Archive</a>
       <a href="#news">News</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -365,11 +366,9 @@ footer .copy{margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,255,
       </div>
       <a class="btn navy" href="mailto:LST5@DAUM.NET?subject=%5BTaekyung%20Heat%20Treatment%5D%20Material%20Request">Request Materials by Email</a>
     </div>
+      <ul id="archive-list" style="list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px"></ul>
   </div>
-</section>
-
-<section id="news">
-  <div class="wrap">
+div class="wrap">
     <div class="sec-head"><div class="en">News</div><h2>News</h2></div>
     <div class="archive">
       <div>
@@ -446,5 +445,19 @@ footer .copy{margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,255,
 @media(max-width:600px){.kakao-chat-btn{right:14px;bottom:14px;padding:13px 16px;font-size:14px}}
 </style>
 <a class="kakao-chat-btn" href="https://pf.kakao.com/_DpTkX" target="_blank" rel="noopener" aria-label="KakaoTalk Chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.86 5.32 4.66 6.72-.2.74-.74 2.7-.85 3.12-.13.5.18.49.39.36.17-.11 2.72-1.86 3.85-2.64.63.09 1.28.14 1.95.14 5.52 0 10-3.58 10-8S17.52 3 12 3z"/></svg><span>KakaoTalk Chat</span></a>
+<script>
+fetch('gallery.json').then(function(r){return r.json()}).then(function(items){
+  var g=document.getElementById('gallery-grid');if(!g)return;
+  g.innerHTML=items.map(function(it){
+    return '<figure class="cert"><img src="'+it.src+'" alt="'+it.caption+'" loading="lazy" style="cursor:pointer" onclick="window.open(this.src)"><figcaption>'+it.caption+'</figcaption></figure>';
+  }).join('')||'<p>Photos coming soon.</p>';
+}).catch(function(){});
+fetch('archive.json').then(function(r){return r.json()}).then(function(items){
+  var g=document.getElementById('archive-list');if(!g)return;
+  g.innerHTML=items.map(function(it){
+    return '<li style="display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:1px solid #e3e8ef;border-radius:12px;padding:14px 18px"><span><b>'+it.title+'</b>'+(it.date?' <span style="color:#7a8794;font-size:13px">'+it.date+'</span>':'')+'</span><a class="btn navy" href="'+it.file+'" download>Download</a></li>';
+  }).join('');
+}).catch(function(){});
+</script>
 </body>
 </html>

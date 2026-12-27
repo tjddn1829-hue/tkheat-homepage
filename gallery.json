@@ -1,1 +1,5 @@
-[]
+[
+  {"src": "gallery/factory-exterior.jpg", "caption": "태경열처리 전경"},
+  {"src": "gallery/factory-interior-1.jpg", "caption": "공장 내부 · 입고장"},
+  {"src": "gallery/factory-interior-2.jpg", "caption": "열처리 라인 · 진공세정기"}
+]

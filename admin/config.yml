@@ -1,0 +1,36 @@
+backend:
+  name: github
+  repo: tjddn1829-hue/tkheat-homepage
+  branch: main
+  auth_methods: [token]
+site_url: https://tkheat.com
+media_folder: gallery
+public_folder: /gallery
+collections:
+  - name: gallery
+    label: 갤러리
+    files:
+      - name: gallery-list
+        label: 갤러리 사진 목록
+        file: gallery.json
+        fields:
+          - label: 사진 목록
+            name: items
+            widget: list
+            fields:
+              - { label: 사진, name: src, widget: image }
+              - { label: 설명, name: caption, widget: string }
+  - name: archive
+    label: 자료실
+    files:
+      - name: archive-list
+        label: 자료실 파일 목록
+        file: archive.json
+        fields:
+          - label: 파일 목록
+            name: items
+            widget: list
+            fields:
+              - { label: 제목, name: title, widget: string }
+              - { label: 파일, name: file, widget: file }
+              - { label: 날짜, name: date, widget: string, required: false }

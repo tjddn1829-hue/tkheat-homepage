@@ -453,13 +453,13 @@ footer .copy{margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,255,
 <script>
 fetch('gallery.json').then(function(r){return r.json()}).then(function(items){
   var g=document.getElementById('gallery-grid');if(!g)return;
-  g.innerHTML=items.map(function(it){
+  g.innerHTML=(items.items||items).map(function(it){
     return '<figure class="cert"><img src="'+it.src+'" alt="'+it.caption+'" loading="lazy" style="cursor:pointer" onclick="window.open(this.src)"><figcaption>'+it.caption+'</figcaption></figure>';
   }).join('')||'<p>사진을 준비 중입니다.</p>';
 }).catch(function(){});
 fetch('archive.json').then(function(r){return r.json()}).then(function(items){
   var g=document.getElementById('archive-list');if(!g)return;
-  g.innerHTML=items.map(function(it){
+  g.innerHTML=(items.items||items).map(function(it){
     return '<li style="display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:1px solid #e3e8ef;border-radius:12px;padding:14px 18px"><span><b>'+it.title+'</b>'+(it.date?' <span style="color:#7a8794;font-size:13px">'+it.date+'</span>':'')+'</span><a class="btn navy" href="'+it.file+'" download>다운로드</a></li>';
   }).join('');
 }).catch(function(){});
